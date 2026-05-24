@@ -138,7 +138,7 @@
 								columnsL="1"
 								columnsM="1">
 								<form:content>
-									<m:Label text="agent"/>
+									<m:Label text="Agent"/>
 									<m:Text text="{oBusinessPartnerChatModel>ProductId}"/>
 									<m:Label text="numberHouses"/>
 									<m:Text text="{oBusinessPartnerChatModel>numberofchatsessions}"/>
