@@ -1,0 +1,27 @@
+<mvc:View displayBlock="true" controllerName="testui5version.project8.controller.Detailchat" height="100%"
+		xmlns:mvc="sap.ui.core.mvc"   
+		xmlns="sap.f"
+		xmlns:m="sap.m">
+
+	<m:Page >
+	<m:Toolbar>
+							<m:Title text="Comments"/>
+							<m:ToolbarSpacer />
+							<m:Button text="Close" type="Transparent" press="handleSideContentHide" visible="{= !${media>/phone}}" />
+						</m:Toolbar>
+	<m:List
+										items="{path : 'oBusinessPartnerChatModel>/chatSessions/0/messages/'}" >
+									<m:FeedListItem
+											sender="{oBusinessPartnerChatModel>author}"
+											icon="{oBusinessPartnerChatModel>AuthorPicUrl}"
+											iconDensityAware="false"
+											info="{oBusinessPartnerChatModel>Type}"
+											timestamp="{oBusinessPartnerChatModel>date}"
+											text="{oBusinessPartnerChatModel>message}" />
+								</m:List>
+								<m:FeedInput
+										showIcon="true"
+										icon="http://upload.wikimedia.org/wikipedia/commons/2/25/George_Washington_as_CIC_of_the_Continental_Army_bust.jpg" />
+		
+	</m:Page>
+</mvc:View>

@@ -1,0 +1,101 @@
+{
+    "isPhone":false,
+    "category":[{"categoryname":"Intern"}, {"categoryname":"Extern"}],
+    "businessPartner": [
+        {
+            "id": "3333",
+            "lastname": "Roberto",
+            "firstname": "mateo",
+            "maincategory": "Intern",
+            "subcategory": "Abteilung 1",
+            "contract": {},
+            "numberofchatsessions": "8",
+            "amountpayed": "12"
+            
+        },
+        {
+            "id": "9999",
+            "lastname": "Ronertz",
+            "firstname": "Landry",
+            "maincategory": "Extern",
+            "subcategory": "Sub-Extern",
+            "contract": {},
+            "numberofchatsessions": "8",
+            "amountpayed": ""
+        },
+        {
+            "id": "1111",
+            "lastname": "marco polo",
+            "firstname": "Fred",
+            "maincategory": "Intern",
+            "subcategory": "Sub-Intern",
+            "contract": {},
+            "numberofchatsessions": "8",
+            "amountpayed": ""
+        },
+        {
+            "id": "2222",
+            "lastname": "Martino",
+            "firstname": "Albert",
+            "maincategory": "Intern",
+            "subcategory": "",
+            "contract": {},
+            "numberofchatsessions": "8",
+            "amountpayed": ""
+        }
+    ],
+    "chatSessions": [
+        {
+            "businessPartner": "3333",
+            "chatId": "00001",
+            "chanel": "Whatsapp",
+            "recipientIdentifier": "+237855666965",
+            "startDate": "",
+            "KI-resumee": "",
+            "messages": [
+                {
+                    "author": "Marcos",
+                    "Type": "Request",
+                    "message": "hdddddddddddddddddddd",
+                    "date": "2026-12-10",
+                    "time": "13:53",
+                    "translationingerman": ""
+                },
+                {
+                    "author": "Dorianne",
+                    "Type": "Reply",
+                    "message": "hdddddddddddddddddddd",
+                    "date": "2026-12-10",
+                    "time": "13:53",
+                    "translationingerman": ""
+                }
+            ]
+        },
+        {
+            "businessPartner": "9999",
+            "chatId": "58444",
+            "chanel": "Whatsapp",
+            "recipientIdentifier": "+237855666965",
+            "startDate": "",
+            "KI-resumee": "",
+            "messages": [
+                {
+                    "author": "George Washington",
+                    "Type":"Request",
+                    "message": "hdddddddddddddddddddd",
+                    "date": "March 04 2013",
+                    "time": "13:53",
+                    "translationingerman": ""
+                },
+                {
+                    "author": "Robert",
+                    "Type": "Reply",
+                    "message": "hdddddddddddddddddddd",
+                    "date": "March 04 2013",
+                    "time": "13:53",
+                    "translationingerman": ""
+                }
+            ]
+        }
+    ]
+}

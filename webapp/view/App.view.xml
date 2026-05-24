@@ -1,0 +1,7 @@
+<mvc:View xmlns="sap.f" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" controllerName="testui5version.project8.controller.App" height="100%">
+	<FlexibleColumnLayout id="app"
+		  stateChange="onStateChanged"
+		  layout="{/layout}"
+		  backgroundDesign="Solid">
+	</FlexibleColumnLayout>
+</mvc:View>

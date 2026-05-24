@@ -1,0 +1,149 @@
+{
+  "_version": "1.17.0",
+  "sap.app": {
+    "id": "testui5version.project8",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "2abb6520-b3f9-4553-8106-d3299d8c39e7"
+    },
+    "dataSources": {
+      "localjson": {
+        "uri": "model/Chattapp.json",
+        "type": "JSON"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.71.81",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "testui5version.project8.i18n.i18n"
+        }
+      },
+      "oBusinessPartnerChatModel": {
+        "preload": true,
+        "dataSource": "localjson",
+        "type": "sap.ui.model.json.JSONModel"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "config": {
+      "fullWidth": true
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlId": "app",
+        "transition": "slide",
+        "bypassed": {},
+        "type": "View",
+        "viewType": "XML",
+        "path": "testui5version.project8.view",
+        "async": true,
+        "viewPath": "testui5version.project8.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMaster",
+          "pattern": ":layout:",
+          "target": [
+            "TargetMaster"
+          ]
+        },
+        {
+          "name": "RouteDetailBusinessPartnerSessions",
+          "pattern": "detailbusinesspartnersessions/{category}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions"
+          ]
+        },
+        {
+          "name": "RouteDetailBusinessPartner",
+          "pattern": "detailbusinesspartner/{category}/{businesspartner}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetDetailBusinessPartner"
+          ]
+        },
+        {
+          "name": "RouteDetailChat",
+          "pattern": "detailchat/{category}/{businesspartner}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetDetailBusinessPartner",
+            "TargetDetailChat"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMaster": {
+          "controlAggregation": "beginColumnPages",
+          "viewName": "Master"
+        },
+        "TargetDetailBusinessPartnerSessions": {
+          "viewName": "Detailbusinesspartnersessions",
+          "controlAggregation": "beginColumnPages"
+        },
+        "TargetDetailBusinessPartner": {
+          "viewName": "Detailbusinesspartner",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetDetailChat": {
+          "viewName": "Detailchat",
+          "controlAggregation": "endColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "testui5version.project8.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

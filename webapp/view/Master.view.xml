@@ -1,0 +1,50 @@
+<mvc:View controllerName="testui5version.project8.controller.Master"
+    xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    	<f:DynamicPage id="dynamicMasterPageId"
+				   toggleHeaderOnTitleClick="false">
+		<!-- DynamicPage Title -->
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="category"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+
+		<!-- DynamicPage Content -->
+		<f:content>
+			<Table id="Businesspartnertable"
+				   inset="false"
+				   items="{
+						path: 'oBusinessPartnerChatModel>/category'
+					}"
+				   class="sapFDynamicPageAlignContent"
+				   width="auto">
+				<columns>
+					<Column width="12em">
+						<Text text="BusinessPartner" />
+					</Column>
+					<Column	hAlign="End">
+						<Text text="Number of contracts" />
+					</Column>
+				</columns>
+				<items>
+					<ColumnListItem type="Navigation" press="onListItemPress">
+						<cells>
+							<ObjectIdentifier title="{oBusinessPartnerChatModel>categoryname}" />
+							<ObjectNumber
+									number="{
+										parts:[{path:'oBusinessPartnerChatModel>numberofchatsessions'}],
+										type: 'sap.ui.model.type.Integer'
+									}" />
+						</cells>
+					</ColumnListItem>
+				</items>
+			</Table>
+		</f:content>
+		
+	</f:DynamicPage>
+</mvc:View>
