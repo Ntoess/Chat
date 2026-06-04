@@ -29,22 +29,25 @@
 
 						<actions>
 							<m:Button
-									text="Edit"
+									text="Meldung anlegen"
 									type="Emphasized"
-									press="toggleAreaPriority"/>
+									press="handleCreateIncidentPress"/>
 							<m:Button
-									text="Delete"
-									type="Transparent"/>
-							<m:Button
-									text="Copy"
-									type="Transparent"/>
-							<m:Button
-									text="Toggle Footer"
+									text="Partnerdaten ändern"
 									type="Transparent"
-									press="onToggleFooter"/>
+									press="handleBusinessPartnerChangePress"/>
 							<m:Button
-									icon="sap-icon://action"
-									type="Transparent"/>
+									text="Kontrakt anlegen"
+									type="Transparent"
+									press="handleCreateContractPress"/>
+							<m:Button
+									text="Neuer Zahlungsvorgang"
+									type="Transparent"
+									press="handleCreatePaymentPress"/>
+							<m:Button
+									icon="sap-icon://appointment"
+									type="Transparent"
+									press="handleManageAppointmentPress"/>
 						</actions>
 
 						<navigationActions>
@@ -86,12 +89,22 @@
 							<m:Table id="chatSessionsTable"
 									 items="{path : 'oBusinessPartnerChatModel>/chatSessions/'}">
 								<m:columns>
-									<m:Column />
+									<m:Column hAlign="Begin">
+										<m:Label text="Kommunikationskanal" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="ID" />
+									</m:Column>
+									<m:Column hAlign="End">
+										<m:Label text="lastMessage" />
+									</m:Column>
 								</m:columns>
 								<m:items>
 									<m:ColumnListItem type="Navigation" press="handleItemPress">
 										<m:cells>
 											<m:ObjectIdentifier text="{oBusinessPartnerChatModel>chatId}" />
+											<m:ObjectIdentifier text="{oBusinessPartnerChatModel>chanel}" />
+											
 										</m:cells>
 									</m:ColumnListItem>
 								</m:items>
@@ -108,7 +121,48 @@
 							<m:Table id="contractTable"
 									 items="{path : 'oBusinessPartnerChatModel>/chatSessions/'}">
 								<m:columns>
-									<m:Column />
+									<m:Column hAlign="Begin">
+										<m:Label text="Wohnungsadresse" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="ID" />
+									</m:Column>
+									<m:Column hAlign="End">
+										<m:Label text="Größe" />
+									</m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem type="Navigation" press="handleContractPress">
+										<m:cells>
+											<m:ObjectIdentifier text="{oBusinessPartnerChatModel>chatId}" />
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+
+			<ObjectPageSection title="Termine">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<m:Table id="appointmentTable"
+									 items="{path : 'oBusinessPartnerChatModel>/chatSessions/'}">
+								<m:columns>
+									<m:Column hAlign="Begin">
+										<m:Label text="Termintype" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="Beschreibung" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="Kontrakt" />
+									</m:Column>
+									<m:Column hAlign="End">
+										<m:Label text="Fälligkeit" />
+									</m:Column>
 								</m:columns>
 								<m:items>
 									<m:ColumnListItem type="Navigation" press="handleItemPress">
@@ -123,7 +177,40 @@
 				</subSections>
 			</ObjectPageSection>
 
-			<ObjectPageSection title="General Information">
+			<ObjectPageSection title="Erledigte Meldungen">
+				<subSections>
+					<ObjectPageSubSection>
+						<blocks>
+							<m:Table id="erledigteMeldung2"
+									 items="{path : 'oBusinessPartnerChatModel>/chatSessions/'}">
+								<m:columns>
+									<m:Column hAlign="Begin">
+										<m:Label text="Meldungstyp" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="Abgeschlossen durch" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="Kontrakt" />
+									</m:Column>
+									<m:Column hAlign="End">
+										<m:Label text="abgeschlossen am" />
+									</m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem type="Navigation" press="handleItemPress">
+										<m:cells>
+											<m:ObjectIdentifier text="{oBusinessPartnerChatModel>chatId}" />
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</blocks>
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+
+			<ObjectPageSection title="Inkasso/Exkasso">
 				<subSections>
 					<ObjectPageSubSection>
 						<blocks>
@@ -137,14 +224,33 @@
 								emptySpanM="0"
 								columnsL="1"
 								columnsM="1">
-								<form:content>
-									<m:Label text="Agent"/>
-									<m:Text text="{oBusinessPartnerChatModel>ProductId}"/>
-									<m:Label text="numberHouses"/>
-									<m:Text text="{oBusinessPartnerChatModel>numberofchatsessions}"/>
-									<m:Label text="stillHasActiveContracts"/>
-									<m:Text text="{oBusinessPartnerChatModel>amountpayed}"/>
-								</form:content>
+								
+									
+								<m:Table id="Zahlungen"
+									 items="{path : 'oBusinessPartnerChatModel>/chatSessions/'}">
+								<m:columns>
+									<m:Column hAlign="Begin">
+										<m:Label text="Zahlvorgang" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="Grund" />
+									</m:Column>
+									<m:Column hAlign="Center">
+										<m:Label text="Kontrakt" />
+									</m:Column>
+									<m:Column hAlign="End">
+										<m:Label text="abgeschlossen am" />
+									</m:Column>
+								</m:columns>
+								<m:items>
+									<m:ColumnListItem type="Navigation" press="handleItemPress">
+										<m:cells>
+											<m:ObjectIdentifier text="{oBusinessPartnerChatModel>chatId}" />
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+							
 							</form:SimpleForm>
 						</blocks>
 					</ObjectPageSubSection>

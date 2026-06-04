@@ -1,6 +1,13 @@
 {
-    "isPhone":false,
-    "category":[{"categoryname":"Intern"}, {"categoryname":"Extern"}],
+    "isPhone": false,
+    "category": [
+        {
+            "categoryname": "Intern"
+        },
+        {
+            "categoryname": "Extern"
+        }
+    ],
     "businessPartner": [
         {
             "id": "3333",
@@ -11,7 +18,6 @@
             "contract": {},
             "numberofchatsessions": "8",
             "amountpayed": "12"
-            
         },
         {
             "id": "9999",
@@ -72,16 +78,42 @@
             ]
         },
         {
-            "businessPartner": "9999",
-            "chatId": "58444",
-            "chanel": "Whatsapp",
+            "businessPartner": "3333",
+            "chatId": "58999",
+            "chanel": "Brief",
             "recipientIdentifier": "+237855666965",
-            "startDate": "",
+            "lastMessageDate": "",
             "KI-resumee": "",
             "messages": [
                 {
                     "author": "George Washington",
-                    "Type":"Request",
+                    "Type": "Request",
+                    "message": "hdddddddddddddddddddd",
+                    "date": "March 04 2013",
+                    "time": "13:53",
+                    "translationingerman": ""
+                },
+                {
+                    "author": "Robert",
+                    "Type": "Reply",
+                    "message": "hdddddddddddddddddddd",
+                    "date": "March 04 2013",
+                    "time": "13:53",
+                    "translationingerman": ""
+                }
+            ]
+        },
+        {
+            "businessPartner": "9999",
+            "chatId": "58444",
+            "chanel": "Mail",
+            "recipientIdentifier": "+237855666965",
+            "lastMessageDate": "",
+            "KI-resumee": "",
+            "messages": [
+                {
+                    "author": "George Washington",
+                    "Type": "Request",
                     "message": "hdddddddddddddddddddd",
                     "date": "March 04 2013",
                     "time": "13:53",

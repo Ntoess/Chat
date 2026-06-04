@@ -1,11 +1,24 @@
 <mvc:View displayBlock="true" controllerName="testui5version.project8.controller.Detailchat" height="100%"
 		xmlns:mvc="sap.ui.core.mvc"   
-		xmlns="sap.f"
+		xmlns:f="sap.f"
+		xmlns:dnd="sap.ui.core.dnd"
+		xmlns:dnd-grid="sap.f.dnd"
+		xmlns:grid="sap.ui.layout.cssgrid"
 		xmlns:m="sap.m">
 
 	<m:Page >
-	<m:Toolbar>
-							<m:Title text="Comments"/>
+		<m:IconTabBar
+				id="idIconTabBar6"
+				expanded="{device>/isNoPhone}"
+				class="sapUiResponsiveContentPadding">
+			<m:items>
+				<m:IconTabFilter
+						showAll="true"
+						count="123"
+						text="Chats"
+						key="All" >
+					<m:Toolbar>
+							<m:Title text="Chat"/>
 							<m:ToolbarSpacer />
 							<m:Button text="Close" type="Transparent" press="handleSideContentHide" visible="{= !${media>/phone}}" />
 						</m:Toolbar>
@@ -22,6 +35,62 @@
 								<m:FeedInput
 										showIcon="true"
 										icon="http://upload.wikimedia.org/wikipedia/commons/2/25/George_Washington_as_CIC_of_the_Continental_Army_bust.jpg" />
+				</m:IconTabFilter>
+				<m:IconTabSeparator />
+				<m:IconTabFilter
+						icon="sap-icon://begin"
+						iconColor="Positive"
+						count="53"
+						text="KI-Fragen zu Bp"
+						key="Ok" >
+							
+				</m:IconTabFilter>
+						
+				<m:IconTabFilter
+						icon="sap-icon://inventory"
+						iconColor="Negative"
+						count="19"
+						text="Meldungen"
+						key="Overweight" >
+						
+				<m:NotificationListItem
+						title="New order (#2523) With a long title - Der Kunde möchte seine Bankdatenändern auf DE21456895236"
+						description="Alte Bankverbindung war DE14855485221"
+						showCloseButton="true"
+						unread="false"
+						datetime="3 days"
+						priority="Low"
+						close="onItemClose"
+						press="onListItemPress"
+						authorName="Patricia Clark"
+						authorPicture="sap-icon://wallet">
+					<m:buttons>
+						<m:Button text="Accept" type="Accept" press="onAcceptPress" icon="sap-icon://accept"/>
+						<m:Button text="Edit" type="Reject" press="onEditPress" icon="sap-icon://edit"/>
+					</m:buttons>
+				</m:NotificationListItem>
+
+				<m:NotificationListItem
+						title="New order (#2523) With a long title - Neuer Schaden in der Krausenstr 4. 1OG Küche ist Kaputt"
+						description="Name des Vermieters ist Robert"
+						showCloseButton="true"
+						unread="false"
+						datetime="3 days"
+						priority="High"
+						close="onItemClose"
+						press="onListItemPress"
+						authorName="Patricia Clark"
+						authorPicture="sap-icon://vehicle-repair">
+					<m:buttons>
+						<m:Button text="Accept" type="Accept" press="onAcceptPress" icon="sap-icon://accept"/>
+						<m:Button text="Edit" type="Reject" press="onEditPress" icon="sap-icon://edit"/>
+					</m:buttons>
+				</m:NotificationListItem>
+				</m:IconTabFilter>
+			</m:items>
+		</m:IconTabBar>
+	
+	
 		
 	</m:Page>
 </mvc:View>

@@ -1,7 +1,8 @@
 sap.ui.define([
     "sap/ui/model/json/JSONModel",
-    "sap/ui/core/mvc/Controller"
-], (JSONModel,Controller) => {
+    "sap/ui/core/mvc/Controller",
+    'sap/m/MessageToast'
+], (JSONModel, Controller, MessageToast) => {
     "use strict";
 
     return Controller.extend("testui5version.project8.controller.Detailchat", {
@@ -21,6 +22,27 @@ sap.ui.define([
                 path: "/chatSessions/" + this._chatsession,
                 model: "oBusinessPartnerChatModel"
             });
-        }
+        },
+        onListItemPress: function (oEvent) {
+            MessageToast.show('Item Pressed: ' + oEvent.getSource().getTitle());
+        },
+
+        onEditPress: function () {
+            MessageToast.show('Reject Button Pressed');
+        },
+
+        onItemClose: function (oEvent) {
+            var oItem = oEvent.getSource(),
+                oList = oItem.getParent();
+
+            oList.removeItem(oItem);
+
+            MessageToast.show('Item Closed: ' + oEvent.getSource().getTitle());
+        },
+
+        onAcceptPress: function () {
+            MessageToast.show('Accept Button Pressed');
+        },
+
     });
 });

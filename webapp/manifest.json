@@ -118,6 +118,60 @@
             "TargetDetailBusinessPartner",
             "TargetDetailChat"
           ]
+        },
+        {
+          "name": "RouteChangeContract",
+          "pattern": "changecontract/{category}/{businesspartner}/{contract}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetChangeContract",
+            "TargetDetailChat"
+          ]
+        },
+        {
+          "name": "RouteCreateContract",
+          "pattern": "createcontract/{category}/{businesspartner}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetCreateContract",
+            "TargetDetailChat"
+          ]
+        },
+        {
+          "name": "RouteChangeBusinesspartner",
+          "pattern": "changebusinesspartner/{category}/{businesspartner}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetChangeBusinesspartner",
+            "TargetDetailChat"
+          ]
+        },
+        {
+          "name": "RouteCreateIncident",
+          "pattern": "createincident/{category}/{businesspartner}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetCreateIncident",
+            "TargetDetailChat"
+          ]
+        },
+        {
+          "name": "RouteManageAppointment",
+          "pattern": "manageappointment/{category}/{businesspartner}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetManageAppointment",
+            "TargetDetailChat"
+          ]
+        },
+        {
+          "name": "RouteCreatePayment",
+          "pattern": "createpayment/{category}/{businesspartner}/{chatsession}/{layout}",
+          "target": [
+            "TargetDetailBusinessPartnerSessions",
+            "TargetCreatePayment",
+            "TargetDetailChat"
+          ]
         }
       ],
       "targets": {
@@ -131,6 +185,30 @@
         },
         "TargetDetailBusinessPartner": {
           "viewName": "Detailbusinesspartner",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetChangeContract": {
+          "viewName": "Changecontract",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetCreateContract": {
+          "viewName": "Createcontract",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetChangeBusinesspartner": {
+          "viewName": "Changebusinesspartner",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetCreateIncident": {
+          "viewName": "Createincident",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetCreatePayment": {
+          "viewName": "Createincident",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetManageAppointment": {
+          "viewName": "Manageappointment",
           "controlAggregation": "midColumnPages"
         },
         "TargetDetailChat": {

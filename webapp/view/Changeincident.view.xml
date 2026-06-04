@@ -1,0 +1,56 @@
+<mvc:View controllerName="testui5version.project8.controller.Changeincident"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+
+
+ <form:SimpleForm id="SimpleFormChangeColumn_oneGroup"
+			editable="true"
+			layout="ColumnLayout"
+			title="Address" >
+			<f:content>
+				<Label text="Name" />
+				<Input id="name" value="{SupplierName}" />
+				<Label text="Sdtreet/No." />
+				<Input value="{Street}">
+				</Input>
+				<Input value="{HouseNumber}">
+					<layoutData>
+						<f:ColumnElementData cellsSmall="2" cellsLarge="1" />
+					</layoutData>
+				</Input>
+				<Label text="ZIP Code/City" />
+				<Input value="{ZIPCode}">
+					<layoutData>
+						<f:ColumnElementData cellsSmall="3" cellsLarge="2" />
+					</layoutData>
+				</Input>
+				<Input value="{City}" />
+				<Label text="Country" />
+				<Select id="country" selectedKey="{Country}">
+					<items>
+						<core:Item text="England" key="England"/>
+						<core:Item text="Germany" key="Germany"/>
+						<core:Item text="USA" key="USA"/>
+					</items>
+				</Select>
+			</f:content>
+		</form:SimpleForm>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </mvc:View>

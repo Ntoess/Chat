@@ -1,0 +1,412 @@
+<mvc:View displayBlock="true" controllerName="testui5version.project8.controller.Createcontract" height="100%"
+		xmlns:mvc="sap.ui.core.mvc"
+		xmlns:uxap="sap.uxap"
+		xmlns="sap.m"
+        xmlns:l="sap.ui.layout"
+        xmlns:core="sap.ui.core"
+		xmlns:form="sap.ui.layout.form">
+
+	<uxap:ObjectPageLayout id="detailPag6" showFooter="true"
+		showTitleInHeaderContent="true"
+		upperCaseAnchorBar="false">
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:expandedHeading>
+					<Title text="Robert Ngotom Essote" wrapping="true" />
+				</uxap:expandedHeading>
+				<uxap:snappedHeading>
+					<HBox>
+						<VBox>
+							<!--<Avatar src="sap-icon://account" class="sapUiSmallMarginEnd" />-->
+						</VBox>
+
+						<VBox>
+							<Title text="{userProfileModel>/firstName} {userProfileModel>/lastName}" wrapping="true"/>
+							<Label text="Example of an ObjectPage with header facet"/>
+						</VBox>
+					</HBox>
+				</uxap:snappedHeading>
+
+				<uxap:expandedContent>
+					<Label text="Example of an ObjectPage with header facet"/>
+				</uxap:expandedContent>
+
+				<uxap:snappedTitleOnMobile>
+					<Title text="Object Page Header with Header Container"/>
+				</uxap:snappedTitleOnMobile>
+
+				<uxap:actions>
+					<Button id="closeExpandx"  icon="sap-icon://decline" press="toggleFullScreen" />
+					<Button id="Expandx" icon="sap-icon://full-screen" press="toggleFullScreen" />
+					<Button id="ProfileBtnPersonalx" text="{userProfileModel>/firstName}, {userProfileModel>/lastName}" icon="sap-icon://customer" press="onMenuProfile" tooltip="edit"/>	
+					<Button id="notificationButtonx"  icon="sap-icon://ui-notifications" visible="{= ${alerts>/alerts/notifications}.length === 0 ? false : true }" type="Emphasized" press=".onNotificationPress" tooltip="{i18n>notificationButtonTooltip}" >
+					<customData>
+					<!--<BadgeCustomData id="BadgeNotification"
+							key="badge"
+							value="5"
+							visible="true"/>-->
+					</customData>
+					</Button>
+				</uxap:actions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+
+
+    <uxap:sections>
+			<uxap:ObjectPageSection title="Allg. Daten ändern"  showTitle="true" titleUppercase="false">
+            <uxap:subSections>
+            
+        	<uxap:ObjectPageSubSection id="personalSS1x" >
+						<uxap:blocks>
+                
+                        <form:SimpleForm editable="true" >
+                        <form:title>
+				<core:Title text="Allgemeine Daten" />
+			</form:title>
+		<Label text="ValueLiveUpdate"/>
+		<Switch state="{/ValueLiveUpdate}"/>
+		<Label text="Type here"/>
+		<Input id="TypeHerex"
+			value="{/InputValue}"
+			valueLiveUpdate="{/ValueLiveUpdate}"
+			liveChange="handleLiveChange"
+		/>
+		<Label text="input.getValue()"/>
+		<Text id="getValuex" />
+		<Label text="model.getProperty()"/>
+		<Text id="getPropertyx"
+			text="{/InputValue}"
+		/>
+	</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+
+            <uxap:ObjectPageSubSection id="personalSS2x">
+						<uxap:blocks>
+                        	<VBox class="sapUiSmallMargin">
+		<form:Form id="FormChange354widex"
+			editable="true">
+			<form:title>
+				<core:Title text="Address" />
+			</form:title>
+			<form:layout>
+				<form:ResponsiveGridLayout
+					labelSpanXL="4"
+					labelSpanL="3"
+					labelSpanM="4"
+					labelSpanS="12"
+					adjustLabelSpan="false"
+					emptySpanXL="0"
+					emptySpanL="4"
+					emptySpanM="0"
+					emptySpanS="0"
+					columnsXL="2"
+					columnsL="1"
+					columnsM="1"
+					singleContainerFullSize="false" />
+			</form:layout>
+			<form:formContainers>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement label="Full name of the contact">
+							<form:fields>
+								<Input value="{SupplierName}" id="namelx"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Street and number where the contact is located">
+							<form:fields>
+								<Input value="{Street}" />
+								<Input value="{HouseNumber}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="ZIP Code and City">
+							<form:fields>
+								<Input value="{ZIPCode}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+								<Input value="{City}" />
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Country where the contact is located">
+							<form:fields>
+								<Select id="country2x" selectedKey="{Country}">
+									<items>
+										<core:Item text="England" key="England"/>
+										<core:Item text="Germany" key="Germany"/>
+										<core:Item text="USA" key="USA"/>
+									</items>
+								</Select>
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+			</form:formContainers>
+		</form:Form>
+	</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+        </uxap:subSections>
+	</uxap:ObjectPageSection>
+    <uxap:ObjectPageSection title="Bewohner ändern"  showTitle="true" titleUppercase="false">
+            <uxap:subSections>
+            
+        	<uxap:ObjectPageSubSection id="personalSS3x" >
+						<uxap:blocks>
+                
+                        <form:SimpleForm editable="true" >
+                        <form:title>
+				<core:Title text="Allgemeine Daten" />
+			</form:title>
+		<Label text="ValueLiveUpdate"/>
+		<Switch state="{/ValueLiveUpdate}"/>
+		<Label text="Type here"/>
+		<Input id="TypeHere2x"
+			value="{/InputValue}"
+			valueLiveUpdate="{/ValueLiveUpdate}"
+			liveChange="handleLiveChange"
+		/>
+		<Label text="input.getValue()"/>
+		<Text id="getValue1x" />
+		<Label text="model.getProperty()"/>
+		<Text id="getProperty2x"
+			text="{/InputValue}"
+		/>
+	</form:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+
+            <uxap:ObjectPageSubSection id="personalSS8x">
+						<uxap:blocks>
+                        	<VBox class="sapUiSmallMargin">
+		<form:Form id="FormChange354widejcx"
+			editable="true">
+			<form:title>
+				<core:Title text="Address" />
+			</form:title>
+			<form:layout>
+				<form:ResponsiveGridLayout
+					labelSpanXL="4"
+					labelSpanL="3"
+					labelSpanM="4"
+					labelSpanS="12"
+					adjustLabelSpan="false"
+					emptySpanXL="0"
+					emptySpanL="4"
+					emptySpanM="0"
+					emptySpanS="0"
+					columnsXL="2"
+					columnsL="1"
+					columnsM="1"
+					singleContainerFullSize="false" />
+			</form:layout>
+			<form:formContainers>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement label="Full name of the contact">
+							<form:fields>
+								<Input value="{SupplierName}" id="name2x"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Street and number where the contact is located">
+							<form:fields>
+								<Input value="{Street}" />
+								<Input value="{HouseNumber}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="ZIP Code and City">
+							<form:fields>
+								<Input value="{ZIPCode}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+								<Input value="{City}" />
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Country where the contact is located">
+							<form:fields>
+								<Select id="country4x" selectedKey="{Country}">
+									<items>
+										<core:Item text="England" key="England"/>
+										<core:Item text="Germany" key="Germany"/>
+										<core:Item text="USA" key="USA"/>
+									</items>
+								</Select>
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+			</form:formContainers>
+		</form:Form>
+	</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+        </uxap:subSections>
+	</uxap:ObjectPageSection>
+
+     <uxap:ObjectPageSection title="Zahlweg ändern"  showTitle="true" titleUppercase="false">
+            <uxap:subSections>
+
+            <uxap:ObjectPageSubSection id="personalSS9x">
+						<uxap:blocks>
+                        	<VBox class="sapUiSmallMargin">
+		<form:Form id="FormChange354wide4x"
+			editable="true">
+			<form:title>
+				<core:Title text="Bankkonto ändern" />
+			</form:title>
+			<form:layout>
+				<form:ResponsiveGridLayout
+					labelSpanXL="4"
+					labelSpanL="3"
+					labelSpanM="4"
+					labelSpanS="12"
+					adjustLabelSpan="false"
+					emptySpanXL="0"
+					emptySpanL="4"
+					emptySpanM="0"
+					emptySpanS="0"
+					columnsXL="2"
+					columnsL="1"
+					columnsM="1"
+					singleContainerFullSize="false" />
+			</form:layout>
+			<form:formContainers>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement label="Grund des Zahlvorgangs">
+							<form:fields>
+								<Input value="{SupplierName}" id="name3x"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Street and number where the contact is located">
+							<form:fields>
+								<Input value="{Street}" />
+								<Input value="{HouseNumber}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="ZIP Code and City">
+							<form:fields>
+								<Input value="{ZIPCode}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+								<Input value="{City}" />
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Vorgangsart">
+							<form:fields>
+								<Select id="country3x" selectedKey="{Country}">
+									<items>
+										<core:Item text="Inkasso" key="Inkasso"/>
+										<core:Item text="Exkasso" key="Exkasso"/>
+									</items>
+								</Select>
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+			</form:formContainers>
+		</form:Form>
+	</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+        
+        </uxap:subSections>
+	</uxap:ObjectPageSection>
+
+    <uxap:ObjectPageSection title="Anschreiben"  showTitle="true" titleUppercase="false">
+            <uxap:subSections>
+
+            <uxap:ObjectPageSubSection id="personalSS0x">
+						<uxap:blocks>
+                        	<VBox class="sapUiSmallMargin">
+		<form:Form id="FormChange354wide5x"
+			editable="true">
+			<form:title>
+				<core:Title text="Neuer Brief" />
+			</form:title>
+			<form:layout>
+				<form:ResponsiveGridLayout
+					labelSpanXL="4"
+					labelSpanL="3"
+					labelSpanM="4"
+					labelSpanS="12"
+					adjustLabelSpan="false"
+					emptySpanXL="0"
+					emptySpanL="4"
+					emptySpanM="0"
+					emptySpanS="0"
+					columnsXL="2"
+					columnsL="1"
+					columnsM="1"
+					singleContainerFullSize="false" />
+			</form:layout>
+			<form:formContainers>
+				<form:FormContainer>
+					<form:formElements>
+						<form:FormElement label="Full name of the contact">
+							<form:fields>
+								<Input value="{SupplierName}" id="nameljhx"/>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Street and number where the contact is located">
+							<form:fields>
+								<Input value="{Street}" />
+								<Input value="{HouseNumber}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="ZIP Code and City">
+							<form:fields>
+								<Input value="{ZIPCode}">
+									<layoutData>
+										<l:GridData span="XL1 L2 M2 S4" />
+									</layoutData>
+								</Input>
+								<Input value="{City}" />
+							</form:fields>
+						</form:FormElement>
+						<form:FormElement label="Art des Anschreibens">
+							<form:fields>
+								<Select id="country9x" selectedKey="{Country}">
+									<items>
+										<core:Item text="Zusatzvereinbarung" key="Zusatzvereinbarung"/>
+										<core:Item text="Mahnung" key="Mahnung"/>
+										<core:Item text="Beschwerde" key="Beschwerde"/>
+									</items>
+								</Select>
+							</form:fields>
+						</form:FormElement>
+					</form:formElements>
+				</form:FormContainer>
+			</form:formContainers>
+		</form:Form>
+	</VBox>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+        
+        </uxap:subSections>
+	</uxap:ObjectPageSection>
+    
+    		</uxap:sections>
+	</uxap:ObjectPageLayout>
+</mvc:View>
